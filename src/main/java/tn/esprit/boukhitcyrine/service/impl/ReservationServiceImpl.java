@@ -12,7 +12,6 @@ import java.util.HashSet;
 
 @Service
 @AllArgsConstructor
-@Slf4j
 public class ReservationServiceImpl implements IReservationService {
 
     private ReservationRepository reservationRepository;

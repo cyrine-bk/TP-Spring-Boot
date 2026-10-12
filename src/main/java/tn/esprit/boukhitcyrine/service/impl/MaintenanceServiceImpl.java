@@ -12,7 +12,6 @@ import java.util.HashSet;
 
 @Service
 @AllArgsConstructor
-@Slf4j
 public class MaintenanceServiceImpl implements IMaintenanceService {
 
     private MaintenanceRepository maintenanceRepository;

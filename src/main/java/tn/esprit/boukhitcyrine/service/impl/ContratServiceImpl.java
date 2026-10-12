@@ -12,7 +12,6 @@ import java.util.HashSet;
 
 @Service
 @AllArgsConstructor
-@Slf4j
 public class ContratServiceImpl implements IContratService {
 
     private ContratRepository contratRepository;
