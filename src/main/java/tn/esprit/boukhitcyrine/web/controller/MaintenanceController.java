@@ -1,68 +1,60 @@
 package tn.esprit.boukhitcyrine.web.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.boukhitcyrine.entities.Maintenance;
-import tn.esprit.boukhitcyrine.exception.RessourceIntrouvableException;
 import tn.esprit.boukhitcyrine.service.interfaces.IMaintenanceService;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 @Tag(name = "Maintenances", description = "Gestion des maintenances")
 @RestController
 @RequestMapping("/api/maintenances")
-@CrossOrigin(origins = "*")
 @AllArgsConstructor
 public class MaintenanceController {
 
     private final IMaintenanceService maintenanceService;
 
-    @Operation(summary = "Récupérer toutes les maintenances")
-    @ApiResponse(responseCode = "200", description = "Liste des maintenances récupérée avec succès")
+    @Operation(description = "Récupérer toutes les maintenances")
     @GetMapping
     public Set<Maintenance> retrieveAllMaintenances() {
         return maintenanceService.retrieveAllMaintenances();
     }
 
-    @Operation(summary = "Récupérer une maintenance par son identifiant")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Maintenance trouvée"),
-            @ApiResponse(responseCode = "404", description = "Maintenance introuvable")
-    })
+    @Operation(description = "Récupérer une maintenance par son identifiant")
     @GetMapping("/{id}")
     public Maintenance retrieveMaintenance(@PathVariable("id") Long id) {
-        Maintenance maintenance = maintenanceService.retrieveMaintenance(id);
-        if (maintenance == null) {
-            throw new RessourceIntrouvableException("Maintenance", id);
-        }
-        return maintenance;
+        return maintenanceService.retrieveMaintenance(id);
     }
 
-    @Operation(summary = "Ajouter une nouvelle maintenance")
-    @ApiResponse(responseCode = "201", description = "Maintenance créée avec succès")
+    @Operation(description = "Ajouter une nouvelle maintenance")
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
     public Maintenance addMaintenance(@RequestBody Maintenance maintenance) {
         return maintenanceService.addMaintenance(maintenance);
     }
 
-    @Operation(summary = "Modifier une maintenance existante")
-    @ApiResponse(responseCode = "200", description = "Maintenance mise à jour avec succès")
+    @Operation(description = "Modifier une maintenance existante")
     @PutMapping
     public Maintenance updateMaintenance(@RequestBody Maintenance maintenance) {
         return maintenanceService.updateMaintenance(maintenance);
     }
 
-    @Operation(summary = "Supprimer une maintenance par son identifiant")
-    @ApiResponse(responseCode = "204", description = "Maintenance supprimée avec succès")
+    @Operation(description = "Supprimer une maintenance par son identifiant")
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeMaintenance(@PathVariable("id") Long id) {
         maintenanceService.removeMaintenance(id);
+    }
+
+    // ---------------- Atelier Keywords ----------------
+
+    @Operation(description = "16 - Maintenances dont la date de fin est entre deux dates (ex : 2026-01-01 et 2026-12-31)")
+    @GetMapping("/fin-entre/{date1}/{date2}")
+    public List<Maintenance> getFinEntre(@PathVariable("date1") String date1,
+                                         @PathVariable("date2") String date2) {
+        return maintenanceService.retrieveMaintenancesFinEntre(LocalDate.parse(date1), LocalDate.parse(date2));
     }
 }

@@ -9,4 +9,8 @@ public interface IEmployeService {
     Employe updateEmploye(Employe e);
     Employe retrieveEmploye(Long idEmploye);
     void removeEmploye(Long idEmploye);
+
+    // Affectation / desaffectation (ManyToOne)
+    Employe desaffecterEmploye(Long idEmploye);
+    Employe affecterEmploye(Long idEmploye, Long idAgence);
 }

@@ -1,7 +1,6 @@
 package tn.esprit.boukhitcyrine.service.impl;
 
 import lombok.AllArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import tn.esprit.boukhitcyrine.entities.Paiement;
 import tn.esprit.boukhitcyrine.repository.PaiementRepository;
@@ -33,7 +32,7 @@ public class PaiementServiceImpl implements IPaiementService {
 
     @Override
     public Paiement retrievePaiement(Long idPaiement) {
-        return paiementRepository.findById(idPaiement).orElse(null);
+        return paiementRepository.findById(idPaiement).get();
     }
 
     @Override

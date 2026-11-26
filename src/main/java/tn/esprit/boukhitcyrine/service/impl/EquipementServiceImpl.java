@@ -1,7 +1,6 @@
 package tn.esprit.boukhitcyrine.service.impl;
 
 import lombok.AllArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import tn.esprit.boukhitcyrine.entities.Equipement;
 import tn.esprit.boukhitcyrine.repository.EquipementRepository;
@@ -33,7 +32,7 @@ public class EquipementServiceImpl implements IEquipementService {
 
     @Override
     public Equipement retrieveEquipement(Long idEquipement) {
-        return equipementRepository.findById(idEquipement).orElse(null);
+        return equipementRepository.findById(idEquipement).get();
     }
 
     @Override

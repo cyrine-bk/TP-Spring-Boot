@@ -1,68 +1,66 @@
 package tn.esprit.boukhitcyrine.web.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.boukhitcyrine.entities.Reservation;
-import tn.esprit.boukhitcyrine.exception.RessourceIntrouvableException;
 import tn.esprit.boukhitcyrine.service.interfaces.IReservationService;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 @Tag(name = "Réservations", description = "Gestion des réservations")
 @RestController
 @RequestMapping("/api/reservations")
-@CrossOrigin(origins = "*")
 @AllArgsConstructor
 public class ReservationController {
 
     private final IReservationService reservationService;
 
-    @Operation(summary = "Récupérer toutes les réservations")
-    @ApiResponse(responseCode = "200", description = "Liste des réservations récupérée avec succès")
+    @Operation(description = "Récupérer toutes les réservations")
     @GetMapping
     public Set<Reservation> retrieveAllReservations() {
         return reservationService.retrieveAllReservations();
     }
 
-    @Operation(summary = "Récupérer une réservation par son identifiant")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Réservation trouvée"),
-            @ApiResponse(responseCode = "404", description = "Réservation introuvable")
-    })
+    @Operation(description = "Récupérer une réservation par son identifiant")
     @GetMapping("/{id}")
     public Reservation retrieveReservation(@PathVariable("id") Long id) {
-        Reservation reservation = reservationService.retrieveReservation(id);
-        if (reservation == null) {
-            throw new RessourceIntrouvableException("Reservation", id);
-        }
-        return reservation;
+        return reservationService.retrieveReservation(id);
     }
 
-    @Operation(summary = "Ajouter une nouvelle réservation")
-    @ApiResponse(responseCode = "201", description = "Réservation créée avec succès")
+    @Operation(description = "Ajouter une nouvelle réservation")
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
     public Reservation addReservation(@RequestBody Reservation reservation) {
         return reservationService.addReservation(reservation);
     }
 
-    @Operation(summary = "Modifier une réservation existante")
-    @ApiResponse(responseCode = "200", description = "Réservation mise à jour avec succès")
+    @Operation(description = "Modifier une réservation existante")
     @PutMapping
     public Reservation updateReservation(@RequestBody Reservation reservation) {
         return reservationService.updateReservation(reservation);
     }
 
-    @Operation(summary = "Supprimer une réservation par son identifiant")
-    @ApiResponse(responseCode = "204", description = "Réservation supprimée avec succès")
+    @Operation(description = "Supprimer une réservation par son identifiant")
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeReservation(@PathVariable("id") Long id) {
         reservationService.removeReservation(id);
+    }
+
+    // ---------------- Atelier Keywords ----------------
+    // la date est envoyee dans l'URL au format 2026-01-31 puis convertie avec LocalDate.parse
+
+    @Operation(description = "14 - Réservations dont la date de début est après une date (ex : 2026-01-31)")
+    @GetMapping("/debut-apres/{date}")
+    public List<Reservation> getDebutApres(@PathVariable("date") String date) {
+        return reservationService.retrieveReservationsDebutApres(LocalDate.parse(date));
+    }
+
+    @Operation(description = "15 - Réservations dont la date de fin est avant une date (ex : 2026-01-31)")
+    @GetMapping("/fin-avant/{date}")
+    public List<Reservation> getFinAvant(@PathVariable("date") String date) {
+        return reservationService.retrieveReservationsFinAvant(LocalDate.parse(date));
     }
 }

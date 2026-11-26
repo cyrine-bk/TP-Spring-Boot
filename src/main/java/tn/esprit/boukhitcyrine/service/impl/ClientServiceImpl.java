@@ -1,7 +1,6 @@
 package tn.esprit.boukhitcyrine.service.impl;
 
 import lombok.AllArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import tn.esprit.boukhitcyrine.entities.Client;
 import tn.esprit.boukhitcyrine.repository.ClientRepository;
@@ -33,7 +32,7 @@ public class ClientServiceImpl implements IClientService {
 
     @Override
     public Client retrieveClient(Long idClient) {
-        return clientRepository.findById(idClient).orElse(null);
+        return clientRepository.findById(idClient).get();
     }
 
     @Override

@@ -1,7 +1,6 @@
 package tn.esprit.boukhitcyrine.service.impl;
 
 import lombok.AllArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import tn.esprit.boukhitcyrine.entities.Contrat;
 import tn.esprit.boukhitcyrine.repository.ContratRepository;
@@ -33,7 +32,7 @@ public class ContratServiceImpl implements IContratService {
 
     @Override
     public Contrat retrieveContrat(Long idContrat) {
-        return contratRepository.findById(idContrat).orElse(null);
+        return contratRepository.findById(idContrat).get();
     }
 
     @Override
